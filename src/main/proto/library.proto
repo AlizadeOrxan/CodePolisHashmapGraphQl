@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package com.ltc.library;
+
+option java_multiple_files = true;
+option java_package = "com.ltc.library";
+
+message BookStockRequest {
+  string book_id = 1;
+}
+
+message BookStockResponse {
+  bool available = 1;
+  int32 quantity = 2;
+}
+
+service LibraryStockService {
+  rpc CheckBookStock(BookStockRequest)
+      returns (BookStockResponse);
+}

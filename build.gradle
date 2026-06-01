@@ -1,0 +1,126 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.6'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.google.protobuf' version '0.9.5'
+}
+
+group = 'com.ltc'
+version = '0.0.1-SNAPSHOT'
+description = 'Book'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+//ext {
+//    set('springGrpcVersion', "1.0.3")
+//}
+//
+//dependencies {
+//    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+//    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+//    implementation 'io.grpc:grpc-services'
+//    implementation 'org.springframework.grpc:spring-grpc-client-spring-boot-starter'
+//
+//    implementation 'io.grpc:grpc-netty-shaded:1.60.0'
+//    implementation 'io.grpc:grpc-protobuf:1.60.0'
+//    implementation 'io.grpc:grpc-stub:1.60.0'
+//    implementation 'io.grpc:grpc-services'
+//    compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+//
+//    implementation 'org.springframework.grpc:spring-grpc-server-web-spring-boot-starter'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-graphql-test'
+//    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+//    testImplementation 'org.springframework.grpc:spring-grpc-test'
+//    testImplementation 'org.springframework.grpc:spring-grpc-test'
+//
+//    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+//}
+//
+//dependencyManagement {
+//    imports {
+//        mavenBom "org.springframework.grpc:spring-grpc-dependencies:${springGrpcVersion}"
+//    }
+//}
+
+//protobuf {
+//    protoc {
+//        artifact = "com.google.protobuf:protoc:3.25.3"
+//    }
+//
+//    plugins {
+//        grpc {
+//            artifact = "io.grpc:protoc-gen-grpc-java:1.60.0"
+//        }
+//    }
+//
+//    generateProtoTasks {
+//        all().each { task ->
+//            task.plugins {
+//                grpc {}
+//            }
+//        }
+//    }
+//}
+
+ext {
+    set('springGrpcVersion', "1.0.3")
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-graphql'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.grpc:spring-grpc-server-spring-boot-starter'
+    implementation 'org.springframework.grpc:spring-grpc-client-spring-boot-starter'
+    implementation 'io.grpc:grpc-services'
+    implementation 'io.grpc:grpc-protobuf'
+    implementation 'io.grpc:grpc-stub'
+
+    compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-graphql-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.grpc:spring-grpc-test'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.grpc:spring-grpc-dependencies:${springGrpcVersion}"
+    }
+}
+
+
+
+protobuf {
+    protoc {
+        // Spring Grpc 1.0.3 ilə tam uyğun protoc versiyası
+        artifact = "com.google.protobuf:protoc:3.25.5"
+    }
+
+    plugins {
+        grpc {
+            artifact = "io.grpc:protoc-gen-grpc-java:1.65.1"
+        }
+    }
+
+    generateProtoTasks {
+        all().each { task ->
+            task.plugins {
+                grpc {}
+            }
+        }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
